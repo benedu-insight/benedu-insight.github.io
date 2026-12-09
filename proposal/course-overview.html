@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benedu Insight — 교육 과정 소개 · Course Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Gowun+Batang:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF9F5; --surface:#EFE9DE; --ink:#252320; --steel:#6C6A64; --steel-soft:#A09D96;
+    --hairline:#E6DFD8; --ink-black:#181715; --card-dark:#232120; --hairline-dark:#3A3733;
+    --green:#0F8C50; --purple:#7030A0; --coral:#CC785C; --amber:#E8A55A; --teal:#5DB8A6; --lavender:#F0E6F6;
+    --font-en:'Google Sans', -apple-system, sans-serif;
+    --font-ko:'Gowun Batang', serif;
+    --font-mono:'JetBrains Mono', ui-monospace, monospace;
+  }
+  @page{ size:A4; margin:0; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; background:#D9D4CB; }
+  body{ font-family:var(--font-ko); color:var(--ink); -webkit-font-smoothing:antialiased; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .en{ font-family:var(--font-en); }
+  .page{ width:210mm; height:297mm; margin:24px auto; background:var(--cream); position:relative; overflow:hidden; padding:16mm 16mm 0; box-shadow:0 20px 50px -20px rgba(0,0,0,.35); }
+  @media print{ html,body{ background:none; } .page{ margin:0; box-shadow:none; page-break-after:always; } }
+  h1,h2,h3,p{ margin:0; }
+
+  .top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .eyebrow{ font-family:var(--font-mono); font-size:9.5pt; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .eyebrow .num{ color:var(--green); } .eyebrow .tag{ color:var(--steel); margin-left:4px; }
+  .logo{ height:28px; }
+  .for{ font-family:var(--font-mono); font-size:8.5pt; color:var(--steel); margin-top:4px; letter-spacing:.04em; }
+  .title{ font-size:21pt; font-weight:700; line-height:1.3; margin-top:6mm; letter-spacing:-.01em; }
+  .lead{ font-size:10.5pt; color:var(--steel); line-height:1.65; margin-top:3.5mm; }
+
+  .path{ display:flex; align-items:center; gap:8px; margin-top:4.5mm; font-size:9.5pt; }
+  .path .step{ background:#fff; border:1px solid var(--hairline); border-radius:999px; padding:5px 12px; color:var(--steel); }
+  .path .step.on{ background:var(--ink-black); color:#fff; border-color:var(--ink-black); }
+  .path .arr{ color:var(--steel-soft); font-family:var(--font-en); }
+
+  .class{ display:grid; grid-template-columns:58mm 1fr; margin-top:4.5mm; border:1px solid var(--hairline); border-radius:10px; overflow:hidden; background:#fff; }
+  .rail{ background:var(--ink-black); color:#fff; padding:6mm 5.5mm; }
+  .rail .badge{ display:inline-block; font-family:var(--font-en); font-size:9pt; font-weight:700; color:var(--teal); border:1px solid var(--hairline-dark); background:var(--card-dark); border-radius:999px; padding:4px 11px; }
+  .rail h2{ font-size:13pt; font-weight:700; line-height:1.4; margin:4mm 0 2mm; }
+  .rail .hrs{ font-family:var(--font-mono); font-size:8.5pt; color:#C9C4BC; }
+  .rail .why{ font-size:9pt; color:#C9C4BC; line-height:1.6; margin-top:3mm; }
+  .rail .why b{ color:var(--amber); font-weight:700; }
+  .mods{ padding:3mm 6mm; }
+  .mod{ display:flex; gap:10px; padding:1.7mm 0; border-top:1px solid var(--hairline); }
+  .mod:first-child{ border-top:none; }
+  .mod .m{ font-family:var(--font-mono); font-size:9pt; font-weight:700; color:var(--coral); width:24px; flex:0 0 auto; padding-top:1px; }
+  .mod .t{ font-size:10.5pt; font-weight:700; }
+  .mod .d{ font-size:9pt; color:var(--steel); line-height:1.5; margin-top:1px; }
+
+  .note{ margin-top:4.5mm; background:var(--surface); border-radius:10px; padding:4mm 5.5mm; font-size:9.5pt; line-height:1.65; color:var(--ink); }
+  .note b{ font-weight:700; }
+
+  .grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:5mm; }
+  .card{ background:#fff; border:1px solid var(--hairline); border-radius:10px; padding:4mm 4.5mm; }
+  .card .k{ font-family:var(--font-mono); font-size:8pt; font-weight:700; letter-spacing:.1em; color:var(--steel); }
+  .card .v{ font-family:var(--font-en); font-size:19pt; font-weight:700; margin-top:1mm; }
+  .card .v small{ font-size:9.5pt; color:var(--coral); margin-left:3px; }
+  .card .l{ font-size:9pt; color:var(--steel); margin-top:1mm; line-height:1.5; }
+
+  .periods{ margin-top:5mm; border-top:1px solid var(--hairline); }
+  .period{ display:grid; grid-template-columns:24mm 1fr; gap:4mm; padding:2.8mm 0; border-bottom:1px solid var(--hairline); }
+  .period .p{ font-family:var(--font-mono); font-size:9pt; font-weight:700; color:var(--coral); padding-top:1px; }
+  .period .t{ font-size:10.5pt; font-weight:700; }
+  .period .d{ font-size:9pt; color:var(--steel); line-height:1.55; margin-top:1px; }
+
+  .twocol{ display:grid; grid-template-columns:1fr 1fr; gap:5mm; margin-top:5mm; }
+  .box{ background:#fff; border:1px solid var(--hairline); border-radius:10px; padding:4.5mm 5mm; }
+  .box h2{ margin:0 0 2mm; font-size:10.5pt; }
+  .box ul{ margin:0; padding-left:4mm; font-size:9pt; line-height:1.65; color:var(--ink); }
+  .box ul li{ margin-bottom:.6mm; }
+  .box .muted{ color:var(--steel); }
+
+  .contact{ position:absolute; left:16mm; right:16mm; bottom:14mm; background:var(--ink-black); color:#fff; border-radius:10px; padding:4.5mm 6mm; display:flex; justify-content:space-between; align-items:center; overflow:hidden; }
+  .contact .h{ font-size:11pt; font-weight:700; }
+  .contact .s{ font-size:8.5pt; color:#C9C4BC; margin-top:1mm; }
+  .contact .r{ font-family:var(--font-en); font-size:8.5pt; color:#C9C4BC; text-align:right; line-height:1.7; }
+  .contact .r b{ color:var(--amber); font-weight:700; }
+  .ring{ position:absolute; border-radius:50%; border:6px solid rgba(255,255,255,.10); pointer-events:none; }
+
+  .foot{ position:absolute; left:16mm; right:16mm; bottom:0; height:9mm; border-top:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center; }
+  .foot .a{ font-family:var(--font-en); font-size:8.5pt; font-weight:700; letter-spacing:.1em; color:var(--steel); }
+  .foot .b{ font-family:var(--font-mono); font-size:8.5pt; color:var(--steel); }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — PLASMA SCHOOL ============ -->
+<section class="page">
+  <div class="top">
+    <div>
+      <div class="eyebrow"><span class="num">01</span><span class="tag">/ PLASMA SCHOOL</span></div>
+      <div class="for">COURSE OVERVIEW · 교육 과정 소개</div>
+    </div>
+    <img class="logo" src="logo/benedu_insight_logo_EN_horizontal_color.svg" alt="Benedu Insight">
+  </div>
+
+  <h1 class="title">반도체 플라즈마 공정과 <span class="en">RF</span> 전력전송,<br>현장 엔지니어의 눈으로 배웁니다</h1>
+  <p class="lead">원자 하나에서 시작해 <span class="en">Chamber</span> 속 플라즈마와 <span class="en">RF Generator · Matcher</span>까지 잇는 엔지니어 교육입니다.
+    공식을 외우는 대신, 눈을 감으면 장비의 원리·구성·쓰임이 한 폭의 그림처럼 떠오르도록 시각화와 직접 조작하는 시뮬레이션으로 가르칩니다.
+    디바이스 제조사에는 <b>Class 01 + Class 02</b>를 함께 권합니다.</p>
+
+  <div class="path">
+    <span class="step">Basic <span class="en">(온라인 11강)</span></span><span class="arr">→</span>
+    <span class="step on">Class 01 · 공정</span><span class="arr">→</span>
+    <span class="step on">Class 02 · RF</span>
+  </div>
+
+  <div class="class">
+    <div class="rail">
+      <span class="badge">CLASS 01</span>
+      <h2>반도체 플라즈마 공정 및 어플리케이션</h2>
+      <div class="hrs">7–8 HRS · 출강 1일</div>
+      <p class="why">반도체 전공정 기초 지식부터 증착·식각 장비 어플리케이션까지.<br><b>공정·설비 엔지니어</b>가 플라즈마를 한 그림으로 이해하는 과정</p>
+    </div>
+    <div class="mods">
+      <div class="mod"><span class="m">M1</span><div><div class="t">원자론의 역사</div><div class="d"><span class="en">Bohr</span> 모델에서 양자역학까지, 인터랙티브 오비탈 시뮬레이터</div></div></div>
+      <div class="mod"><span class="m">M2</span><div><div class="t">기초 화학 및 결합 원리</div><div class="d">옥텟 규칙, 공유·이온 결합, 라디칼 생성 원리</div></div></div>
+      <div class="mod"><span class="m">M3</span><div><div class="t">플라즈마 상태 및 방전 물리</div><div class="d">물질의 4번째 상태, <span class="en">Debye</span> 차폐, <span class="en">PhET</span> 플라즈마 시뮬레이터</div></div></div>
+      <div class="mod"><span class="m">M4</span><div><div class="t">맥스웰 방정식 &amp; 전자기학</div><div class="d">4대 방정식, 가우스 법칙, <span class="en">Chamber</span> 안 전계 분포 해석</div></div></div>
+      <div class="mod"><span class="m">M5</span><div><div class="t">반도체 플라즈마 공정 응용</div><div class="d"><span class="en">CCP/ICP, DC Bias, CVD · Dry Etch · PVD · RPS</span> 메커니즘</div></div></div>
+    </div>
+  </div>
+
+  <div class="class">
+    <div class="rail">
+      <span class="badge">CLASS 02</span>
+      <h2>플라즈마 형성을 위한 <span class="en">RF</span> 전력전송 이론</h2>
+      <div class="hrs">7–8 HRS · 출강 1일</div>
+      <p class="why"><span class="en">RF</span> 전력이 <span class="en">Generator</span>에서 <span class="en">Chamber</span>까지 어떻게 전달되는지.<br><b><span class="en">Matcher</span> 회로 스토리텔링과 실물 설명</b>은 수강생 평가가 가장 좋았던 부분입니다</p>
+    </div>
+    <div class="mods">
+      <div class="mod"><span class="m">M1</span><div><div class="t"><span class="en">RF Transmission</span></div><div class="d">전자기파 특성, 전송선로 이론, 파동 에너지 전달</div></div></div>
+      <div class="mod"><span class="m">M2</span><div><div class="t"><span class="en">Standing Wave</span></div><div class="d"><span class="en">VSWR</span>, 반사 계수, 정재파 실시간 시뮬레이터</div></div></div>
+      <div class="mod"><span class="m">M3</span><div><div class="t"><span class="en">Impedance · Smith Chart</span></div><div class="d"><span class="en">RLC</span> 공진, 복소 임피던스, <span class="en">PRISM</span> 정합 시뮬레이터로 보는 임피던스 궤적</div></div></div>
+      <div class="mod"><span class="m">M4</span><div><div class="t"><span class="en">Matching Network</span></div><div class="d"><span class="en">L-type</span> 회로, 50Ω 최대전력전송, <span class="en">VVC</span> 동작 원리</div></div></div>
+      <div class="mod"><span class="m">M5</span><div><div class="t"><span class="en">Power Delivery &amp; Monitoring · RF Source</span></div><div class="d"><span class="en">FDC</span> 파라미터(<span class="en">Vrms · Irms · Phase</span>) 분석, <span class="en">DDS → Power Amp</span> 신호 체인</div></div></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>수준별 모듈 재구성</b> — 수강 인원의 공정 분야와 경력에 맞춰 모듈 비중을 조정합니다.
+    예를 들어 플라즈마 활용도가 높은 <span class="en">CVD · Etch</span> 그룹과 <span class="en">Implant · Clean · Diffusion</span> 그룹을 나누어 운영할 수 있고,
+    교육 후에는 온라인 포털의 시뮬레이터(<span class="en">ARC</span> 계산기 46종, <span class="en">PRISM</span>)로 복습할 수 있습니다.
+  </div>
+
+  <div class="foot"><span class="a">BENEDU INSIGHT</span><span class="b">PLASMA SCHOOL · AI SCHOOL</span><span class="b">1 / 2</span></div>
+</section>
+
+<!-- ============ PAGE 2 — AI SCHOOL + INSTRUCTOR ============ -->
+<section class="page">
+  <div class="top">
+    <div>
+      <div class="eyebrow"><span class="num">02</span><span class="tag">/ AI SCHOOL · benedu atelier</span></div>
+      <div class="for">COURSE OVERVIEW · 교육 과정 소개</div>
+    </div>
+    <img class="logo" src="logo/benedu_insight_logo_EN_horizontal_color.svg" alt="Benedu Insight">
+  </div>
+
+  <h1 class="title">코딩이 아니라, 운전하는 법을 익힙니다<br><span style="font-size:13pt;color:var(--steel)">제조 현장 실무자를 위한 <span class="en">AI</span> 실무 과정</span></h1>
+  <p class="lead">제조 현장에서 일해 온 강사가, 영업·구매·생산·품질·경영지원 부서에서 실제로 <span class="en">AI</span>와 바이브코딩으로 만든 결과물을 보여 줍니다.
+    코드를 다 알 필요는 없습니다. 무엇을 만들지 정하고, <span class="en">AI</span>에게 요청하고, 결과를 확인하고, 고치는 순서를 익힙니다.</p>
+
+  <div class="grid3">
+    <div class="card"><div class="k">DURATION</div><div class="v">4–5<small>hrs</small></div><div class="l">4교시 · 7개 강의<br>강사 시연 중심, 사전 준비 없음</div></div>
+    <div class="card"><div class="k">AUDIENCE</div><div class="v">6<small>부서</small></div><div class="l">영업·마케팅, 구매, 생산관리,<br>생산기술·개발, 품질, 경영지원</div></div>
+    <div class="card"><div class="k">CASES</div><div class="v">27<small>cases</small></div><div class="l">부서별 실무 사례<br>(회사·고객 이름은 가상 처리)</div></div>
+  </div>
+
+  <div class="periods">
+    <div class="period"><span class="p">1교시</span><div><div class="t"><span class="en">AI</span>로 무엇을 만들 수 있을까</div><div class="d">문서·웹·웹앱·모바일 앱·<span class="en">PC</span> 프로그램 / 요청 → 코드 → 확인 → 수정 순환 / 설비 일상점검표를 한 줄 요청에서 <span class="en">SPC</span> 관리도까지 키우기</div></div></div>
+    <div class="period"><span class="p">2교시</span><div><div class="t">한 회사처럼 보이게, 그리고 영업 사례</div><div class="d">디자인 시스템(<span class="en">DESIGN.md</span>) 먼저 정하기 / 회사 홈페이지 만들기 8단계 / 영업·마케팅 사례 16건 — 견적 근거, 당일 미팅 자료, 경영전략회의 자료</div></div></div>
+    <div class="period"><span class="p">3교시</span><div><div class="t">생산 · 개발 · 품질 사례</div><div class="d">사례 11건 — 생산능력 플래너, 작업절차서(<span class="en">SOP</span>) 웹, 검사성적서, <span class="en">SPC</span> 측정값 <span class="en">DB</span>와 관리도, <span class="en">8D</span> 품질 보고서</div></div></div>
+    <div class="period"><span class="p">4교시</span><div><div class="t">일 말고, 나를 위한 무언가</div><div class="d">강사가 삶과 취미를 위해 만든 사례 / 한 줄 목표 → 디자인 시스템 → <span class="en">HTML</span> 한 파일 → 매일 쓰며 고치기</div></div></div>
+  </div>
+
+  <div class="twocol">
+    <div class="box">
+      <h2>대표강사 · 변태준 (<span class="en">Ben</span>)</h2>
+      <ul>
+        <li><span class="en">1998–2009</span> 삼성전자 — <span class="en">Memory FDC</span> 그룹, <span class="en">Dry Etch</span> 설비/공정팀</li>
+        <li><span class="en">2010–2026</span> <span class="en">ASE / ASENDIA</span> — <span class="en">RF Generator/Matcher</span> 개발·어플리케이션·제조운영·마케팅</li>
+        <li class="muted">현장 경력 <span class="en">25</span>년 이상 · 광운대학교 전자공학과</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>강의 실적 — <span class="en">2003</span>년부터 누적 <span class="en">120</span>회 이상</h2>
+      <ul>
+        <li>삼성전자 사내 전문가 과정, <span class="en">Foundry MTC RF Plasma</span> 중급과정</li>
+        <li>삼성전자 반도체 협력사</li>
+        <li>한국나노기술원 등 국가인력양성기관, 반도체 장비·부품·소재 기업</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div class="ring" style="width:150px;height:150px;right:-40px;top:-60px"></div>
+    <div>
+      <div class="h">대상·인원·희망 시기를 알려 주시면 맞춤 구성을 제안드립니다</div>
+      <div class="s">Plasma School <span class="en">benedu-insight.github.io</span> · AI School <span class="en">benedu-insight.github.io/atelier-ai</span></div>
+    </div>
+    <div class="r"><b>변태준 Ben</b> · Principal Consultant<br>010-2376-3891<br>benedu.insight@gmail.com</div>
+  </div>
+
+  <div class="foot"><span class="a">BENEDU INSIGHT</span><span class="b">PLASMA SCHOOL · AI SCHOOL</span><span class="b">2 / 2</span></div>
+</section>
+
+</body>
+</html>

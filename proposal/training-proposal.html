@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benedu Insight — 교육제안서 · Training Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Gowun+Batang:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF9F5; --surface:#EFE9DE; --ink:#252320; --steel:#6C6A64; --steel-soft:#A09D96;
+    --hairline:#E6DFD8; --ink-black:#181715; --card-dark:#232120; --hairline-dark:#3A3733;
+    --green:#0F8C50; --purple:#7030A0; --coral:#CC785C; --amber:#E8A55A; --teal:#5DB8A6; --lavender:#F0E6F6;
+    --font-en:'Google Sans', -apple-system, sans-serif;
+    --font-ko:'Gowun Batang', serif;
+    --font-mono:'JetBrains Mono', ui-monospace, monospace;
+    --mx:72px;
+  }
+  @page{ size:1280px 720px; margin:0; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; background:#2B2926; }
+  body{ font-family:var(--font-ko); color:var(--ink); -webkit-font-smoothing:antialiased; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .en{ font-family:var(--font-en); }
+  h1,h2,h3,h4,p{ margin:0; }
+  .slide{ width:1280px; height:720px; margin:28px auto; position:relative; overflow:hidden; background:var(--cream); border-radius:6px; box-shadow:0 40px 90px -30px rgba(0,0,0,.6); }
+  .slide.dark{ background:var(--ink-black); color:#fff; }
+  .slide.purple{ background:var(--purple); color:#fff; }
+  @media print{ html,body{ background:none; } .slide{ margin:0; border-radius:0; box-shadow:none; page-break-after:always; } }
+
+  .eyebrow{ position:absolute; left:var(--mx); top:37px; font-family:var(--font-mono); font-size:12.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .eyebrow .num{ color:var(--green); } .eyebrow .tag{ color:var(--steel); margin-left:6px; }
+  .dark .eyebrow .num{ color:var(--amber); } .dark .eyebrow .tag{ color:#9C9890; }
+  .stitle{ position:absolute; left:var(--mx); top:61px; right:220px; font-size:26px; font-weight:700; line-height:1.3; letter-spacing:-.01em; }
+  .ssub{ position:absolute; left:var(--mx); top:104px; right:var(--mx); font-size:13.5px; color:var(--steel); line-height:1.55; }
+  .dark .ssub{ color:#C9C4BC; }
+  .hlogo{ position:absolute; right:var(--mx); top:42px; height:28px; }
+  .footer{ position:absolute; left:var(--mx); right:var(--mx); bottom:0; height:30px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--hairline); }
+  .dark .footer{ border-top-color:var(--hairline-dark); }
+  .footer .a{ font-family:var(--font-en); font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--steel); }
+  .footer .b, .footer .c{ font-family:var(--font-mono); font-size:11px; color:var(--steel); }
+  .dark .footer .a, .dark .footer .b, .dark .footer .c{ color:#9C9890; }
+  .ring{ position:absolute; border-radius:50%; border:10px solid rgba(255,255,255,.10); pointer-events:none; }
+  .ring.coral{ border-color:rgba(204,120,92,.30); }
+
+  /* cover */
+  .cv-logo{ position:absolute; left:var(--mx); top:56px; height:34px; }
+  .cv-kicker{ position:absolute; left:var(--mx); top:178px; font-family:var(--font-mono); font-size:13px; font-weight:700; letter-spacing:.14em; color:var(--amber); }
+  .cv-title{ position:absolute; left:var(--mx); top:210px; font-size:46px; font-weight:700; line-height:1.3; letter-spacing:-.01em; }
+  .cv-sub{ position:absolute; left:var(--mx); top:350px; font-size:16px; color:#C9C4BC; line-height:1.8; }
+  .cv-meta{ position:absolute; left:var(--mx); bottom:64px; font-family:var(--font-mono); font-size:12px; color:#9C9890; line-height:1.9; }
+  .cv-link{ position:absolute; left:var(--mx); top:452px; display:inline-flex; align-items:center; gap:10px; height:42px; padding:0 20px; border-radius:999px; border:1.5px solid var(--hairline-dark); color:#fff; text-decoration:none; font-family:var(--font-en); font-size:14px; font-weight:700; }
+  .cv-link .dot{ width:9px; height:9px; border-radius:50%; background:var(--green); }
+  .cv-link .url{ font-family:var(--font-mono); font-size:12px; font-weight:400; color:#C9C4BC; }
+  .cv-glow{ position:absolute; width:760px; height:760px; right:-170px; top:-20px; border-radius:50%; background:radial-gradient(circle,rgba(15,140,80,.16),rgba(43,179,240,.06) 45%,transparent 70%); pointer-events:none; }
+  .cv-dots{ position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px); background-size:28px 28px; -webkit-mask-image:radial-gradient(ellipse 60% 70% at 75% 50%,#000 30%,transparent 75%); mask-image:radial-gradient(ellipse 60% 70% at 75% 50%,#000 30%,transparent 75%); pointer-events:none; }
+  .art{ position:absolute; right:56px; top:100px; width:500px; height:500px; }
+  .art svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .draw{ stroke-dasharray:var(--len); stroke-dashoffset:var(--len); animation:draw 1.6s cubic-bezier(.65,0,.35,1) forwards; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+  .d1{ animation-delay:.15s; } .d2{ animation-delay:.75s; }
+  .orbit{ transform-origin:300px 300px; animation:spin 60s linear infinite; }
+  .orbit.rev{ animation-duration:90s; animation-direction:reverse; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .px{ transform-box:fill-box; transform-origin:center; opacity:0; animation:pop .5s cubic-bezier(.34,1.56,.64,1) forwards, bob 4s ease-in-out infinite; }
+  .px1{ animation-delay:1.55s,2.2s; } .px2{ animation-delay:1.75s,2.6s; } .px3{ animation-delay:1.95s,3s; }
+  @keyframes pop{ from{ opacity:0; transform:scale(.2); } to{ opacity:1; transform:scale(1); } }
+  @keyframes bob{ 0%,100%{ translate:0 0; } 50%{ translate:0 -6px; } }
+  .bit{ transform-box:fill-box; opacity:0; animation:fly 3.6s ease-out infinite; }
+  @keyframes fly{ 0%{ opacity:0; transform:translate(0,0) scale(.6); } 15%{ opacity:.9; } 100%{ opacity:0; transform:translate(var(--dx),var(--dy)) scale(1); } }
+  .spark{ opacity:0; animation:spark 3.2s ease-out infinite; }
+  @keyframes spark{ 0%{ opacity:0; transform:translate(0,0); } 20%{ opacity:.85; } 100%{ opacity:0; transform:translate(var(--dx),var(--dy)); } }
+  .label{ font:700 13px/1 var(--font-mono); letter-spacing:.16em; fill:#C9C4BC; opacity:0; animation:fade .8s ease forwards; }
+  .l1{ animation-delay:1.4s; } .l2{ animation-delay:2.2s; }
+  @keyframes fade{ to{ opacity:1; } }
+  .pulse{ transform-origin:300px 300px; animation:pulse 6s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:.18; transform:scale(1); } 50%{ opacity:.06; transform:scale(1.06); } }
+  @media print{ .draw{ animation:none; stroke-dashoffset:0; } .px,.label{ animation:none; opacity:1; } .bit,.spark{ display:none; } }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:0s!important; animation-delay:0s!important; animation-iteration-count:1!important; } .draw{ stroke-dashoffset:0; } .px,.label{ opacity:1; } .bit,.spark{ display:none; } }
+
+  /* language */
+  html.lang-ko .t-en, html.lang-en .t-ko{ display:none !important; }
+  html.lang-en body{ font-family:var(--font-en); }
+  html.lang-en .stitle, html.lang-en .cv-title{ letter-spacing:-.015em; }
+  .langbar{ position:fixed; top:16px; right:20px; z-index:10; display:flex; background:#232120; border:1px solid #3A3733; border-radius:999px; padding:3px; }
+  .langbar button{ border:0; background:transparent; color:#C9C4BC; font:700 12px/1 var(--font-en); letter-spacing:.5px; padding:9px 13px; border-radius:999px; cursor:pointer; }
+  .langbar button.on{ background:#fff; color:#181715; }
+  @media print{ .langbar{ display:none; } }
+
+  /* summary cards */
+  .sum-grid{ position:absolute; left:var(--mx); right:var(--mx); top:168px; bottom:62px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:start; }
+  .sum-card{ background:#fff; border:1px solid var(--hairline); border-radius:12px; padding:26px 24px; display:flex; flex-direction:column; }
+  .sum-card .who{ font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--steel); }
+  .sum-card .what{ font-size:20px; font-weight:700; line-height:1.35; margin:10px 0 6px; }
+  .sum-card .time{ font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--coral); }
+  .sum-card p{ font-size:14px; color:var(--steel); line-height:1.7; margin-top:14px; }
+  .sum-card ul{ margin:22px 0 0; padding:16px 0 0 16px; border-top:1px solid var(--hairline); font-size:12.5px; line-height:1.8; }
+
+  /* instructor */
+  .prof{ position:absolute; left:var(--mx); right:var(--mx); top:160px; bottom:62px; display:grid; grid-template-columns:1.6fr 1fr; gap:44px; border-top:1px solid var(--hairline); padding-top:26px; }
+  .tl{ position:relative; padding-left:26px; padding-bottom:22px; border-left:1.5px solid var(--hairline); }
+  .tl:last-child{ border-left-color:transparent; padding-bottom:0; }
+  .tl .dot{ position:absolute; left:-6px; top:3px; width:11px; height:11px; border-radius:50%; }
+  .tl .p{ font-family:var(--font-mono); font-size:11.5px; color:var(--steel); }
+  .tl .t{ font-size:16px; font-weight:700; margin:4px 0; }
+  .tl .d{ font-size:12.5px; color:var(--steel); line-height:1.6; }
+  .stk{ display:flex; flex-direction:column; gap:14px; }
+  .sbox{ flex:1; background:#fff; border:1px solid var(--hairline); border-radius:10px; padding:18px 20px; display:flex; flex-direction:column; justify-content:center; }
+  .sbox .n{ font-family:var(--font-en); font-size:30px; font-weight:700; }
+  .sbox .n small{ font-size:13px; color:var(--coral); margin-left:4px; }
+  .sbox .l{ font-size:12px; color:var(--steel); margin-top:4px; line-height:1.55; }
+
+  /* curriculum split */
+  .rail{ position:absolute; left:0; top:0; bottom:0; width:330px; background:var(--ink-black); color:#fff; padding:40px 34px; }
+  .rail .ey{ font-family:var(--font-mono); font-size:12.5px; font-weight:700; letter-spacing:.12em; }
+  .rail .ey .num{ color:var(--amber); } .rail .ey .tag{ color:#9C9890; margin-left:6px; }
+  .rail .badge{ display:inline-block; margin-top:22px; background:var(--card-dark); border:1px solid var(--hairline-dark); color:var(--teal); font-family:var(--font-en); font-size:11.5px; font-weight:700; letter-spacing:.04em; border-radius:999px; padding:7px 16px; }
+  .rail h2{ font-size:23px; line-height:1.45; margin:18px 0 12px; }
+  .rail .hrs{ font-family:var(--font-mono); font-size:12px; color:#C9C4BC; }
+  .rail .desc{ font-size:12.5px; color:#C9C4BC; line-height:1.7; margin-top:14px; }
+  .rail .tags{ display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
+  .rail .tags span{ background:#2A2724; border:1px solid var(--hairline-dark); font-family:var(--font-en); font-size:10.5px; border-radius:999px; padding:5px 11px; }
+  .rail .kf{ margin-top:22px; padding-top:16px; border-top:1px solid var(--hairline-dark); font-size:12px; color:var(--amber); line-height:1.7; }
+  .mods{ position:absolute; left:376px; right:var(--mx); top:46px; bottom:46px; display:flex; flex-direction:column; }
+  .mod{ flex:1; display:flex; gap:16px; align-items:center; border-top:1px solid var(--hairline); }
+  .mod:first-child{ border-top:none; }
+  .mod .m{ font-family:var(--font-mono); font-size:13px; font-weight:700; color:var(--coral); width:36px; flex:0 0 auto; }
+  .mod .t{ font-size:15px; font-weight:700; }
+  .mod .d{ font-size:12px; color:var(--steel); margin-top:4px; line-height:1.55; }
+  .split-foot{ position:absolute; left:376px; right:var(--mx); bottom:0; height:30px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--hairline); }
+  .split-foot span{ font-family:var(--font-mono); font-size:11px; color:var(--steel); }
+
+  /* atelier (dark) */
+  .at-stats{ position:absolute; left:var(--mx); right:var(--mx); top:160px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .at-stat{ background:var(--card-dark); border:1px solid var(--hairline-dark); border-radius:10px; padding:14px 18px; }
+  .at-stat .n{ font-family:var(--font-en); font-size:26px; font-weight:700; color:var(--amber); }
+  .at-stat .l{ font-size:12px; color:#C9C4BC; margin-top:2px; }
+  .at-grid{ position:absolute; left:var(--mx); right:var(--mx); top:262px; bottom:52px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .at-col{ border-top:1px solid var(--hairline-dark); padding-top:14px; }
+  .at-col .p{ font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--teal); }
+  .at-col .t{ font-size:15px; font-weight:700; margin:6px 0 10px; line-height:1.45; }
+  .at-col ul{ margin:0; padding-left:15px; font-size:12px; color:#C9C4BC; line-height:1.7; }
+
+  /* options table */
+  .opt{ position:absolute; left:var(--mx); right:var(--mx); top:156px; border-collapse:collapse; width:calc(100% - 144px); font-size:13px; }
+  .opt th{ text-align:left; font-size:12px; font-weight:700; color:var(--steel); padding:10px 14px; border-bottom:1.5px solid var(--ink); background:var(--surface); }
+  .opt td{ padding:14px 14px; border-bottom:1px solid var(--hairline); vertical-align:top; line-height:1.6; }
+  .opt td.k{ font-weight:700; font-size:15px; white-space:nowrap; }
+  .opt td.k small{ display:block; font-family:var(--font-mono); font-size:11px; color:var(--coral); margin-top:2px; }
+  .opt .rec{ display:inline-block; font-family:var(--font-mono); font-size:10px; font-weight:700; color:#fff; background:var(--coral); border-radius:999px; padding:2px 9px; margin-left:6px; vertical-align:2px; }
+  .opt-note{ position:absolute; left:var(--mx); right:var(--mx); bottom:50px; font-size:12px; color:var(--steel); line-height:1.6; }
+
+  /* process */
+  .steps{ position:absolute; left:var(--mx); right:var(--mx); top:160px; display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+  .step{ background:#fff; border:1px solid var(--hairline); border-radius:10px; padding:18px; min-height:150px; }
+  .step .n{ font-family:var(--font-mono); font-size:22px; font-weight:700; color:var(--coral); }
+  .step .t{ font-size:14.5px; font-weight:700; margin:8px 0 6px; }
+  .step .d{ font-size:12px; color:var(--steel); line-height:1.6; }
+  .ask{ position:absolute; left:var(--mx); right:var(--mx); top:350px; align-items:start; display:grid; grid-template-columns:1.3fr 1fr; gap:20px; }
+  .ask .box{ background:var(--surface); border-radius:12px; padding:22px 26px; }
+  .ask h3{ font-size:15px; margin-bottom:10px; }
+  .ask ul{ margin:0; padding-left:17px; font-size:13px; line-height:1.85; }
+  .ask .lav{ background:var(--lavender); }
+  .ask .lav p{ font-size:13px; line-height:1.75; }
+
+  /* closing */
+  .cl-head{ position:absolute; left:var(--mx); top:200px; right:500px; font-size:38px; font-weight:700; line-height:1.4; }
+  .cl-sub{ position:absolute; left:var(--mx); top:330px; right:520px; font-size:15px; line-height:1.8; color:rgba(255,255,255,.85); }
+  .cl-card{ position:absolute; right:72px; top:180px; width:400px; background:#fff; color:var(--ink); border-radius:14px; padding:28px 30px; }
+  .cl-card .nm{ font-size:18px; font-weight:700; }
+  .cl-card .rl{ font-family:var(--font-en); font-size:12px; color:var(--steel); margin-top:2px; }
+  .cl-card .ln{ font-family:var(--font-mono); font-size:12.5px; line-height:2.1; margin-top:16px; padding-top:14px; border-top:1px solid var(--hairline); }
+  .cl-card .ln b{ color:var(--coral); font-weight:700; display:inline-block; width:52px; }
+  .cl-logo{ position:absolute; left:var(--mx); bottom:56px; height:30px; }
+</style>
+<script>
+  (function(){ var q=new URLSearchParams(location.search).get('lang'); var l=q||(function(){try{return localStorage.getItem('benedu_kf_lang')}catch(e){return null}})()||'ko'; document.documentElement.className='lang-'+l; document.documentElement.lang=l; })();
+</script>
+</head>
+<body>
+<div class="langbar" role="group" aria-label="Language"><button type="button" data-lang="ko">KO</button><button type="button" data-lang="en">EN</button></div>
+
+<!-- 1 · COVER -->
+<section class="slide dark">
+  <div class="cv-dots"></div>
+  <div class="cv-glow"></div>
+  <img class="cv-logo" src="logo/benedu_insight_logo_EN_horizontal_white.svg" alt="Benedu Insight">
+  <div class="cv-kicker">TRAINING PROPOSAL · 2026</div>
+  <h1 class="cv-title"><span class="t-ko">교육제안서</span><span class="t-en">Training Proposal</span></h1>
+  <p class="cv-sub" style="top:300px">
+    <span class="t-ko">반도체 플라즈마 공정 · <span class="en">RF</span> 전력전송 엔지니어 교육 <span class="en">(Class 01 · 02)</span><br>제조 현장 실무자를 위한 <span class="en">AI</span> 실무 교육 <span class="en">(benedu atelier)</span></span>
+    <span class="t-en">Semiconductor plasma process &amp; RF power delivery for engineers (Class 01 · 02)<br>Practical AI for manufacturing staff (benedu atelier)</span>
+  </p>
+  <a class="cv-link" style="top:400px" href="https://benedu-insight.github.io/schools/"><span class="dot"></span>Plasma School · AI School <span class="url">benedu-insight.github.io/schools →</span></a>
+  <div class="cv-meta">2026. 12<br>BENEDU INSIGHT · PLASMA SCHOOL · AI SCHOOL</div>
+
+  <div class="art" role="img" aria-label="The green Benedu Insight ring linked with the sky-blue benedu atelier ring">
+    <svg viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id="notch">
+          <rect x="0" y="0" width="600" height="600" fill="#fff"/>
+          <rect x="451.5" y="116.5" width="29" height="29" fill="#000"/>
+        </mask>
+      </defs>
+      <g class="pulse"><circle cx="300" cy="300" r="286" fill="none" stroke="#0F8C50" stroke-width="2"/></g>
+      <g class="orbit"><circle cx="300" cy="300" r="268" fill="none" stroke="#3A3733" stroke-width="1.5" stroke-dasharray="2 10"/><circle cx="300" cy="32" r="5" fill="#E8A55A"/></g>
+      <g class="orbit rev"><circle cx="300" cy="300" r="238" fill="none" stroke="#3A3733" stroke-width="1" stroke-dasharray="1 7"/><circle cx="62" cy="300" r="3.5" fill="#5DB8A6"/></g>
+      <circle class="draw d1" style="--len:754" cx="250" cy="330" r="120" fill="none" stroke="#0F8C50" stroke-width="60" transform="rotate(-90 250 330)"/>
+      <g fill="#3DBB7E">
+        <circle class="spark" style="--dx:-70px;--dy:60px;animation-delay:2.2s" cx="140" cy="400" r="4"/>
+        <circle class="spark" style="--dx:-90px;--dy:10px;animation-delay:3s" cx="128" cy="340" r="3"/>
+        <circle class="spark" style="--dx:-40px;--dy:90px;animation-delay:3.8s" cx="170" cy="440" r="3.5"/>
+        <circle class="spark" style="--dx:-80px;--dy:-30px;animation-delay:4.6s" cx="140" cy="290" r="2.5"/>
+      </g>
+      <g mask="url(#notch)">
+        <circle cx="386" cy="200" r="77" fill="none" stroke="#181715" stroke-width="58"/>
+        <circle class="draw d2" style="--len:484" cx="386" cy="200" r="77" fill="none" stroke="#2BB3F0" stroke-width="40" transform="rotate(-60 386 200)"/>
+      </g>
+      <rect class="px px1" x="454.5" y="94.5" width="23.5" height="23.5" rx="2.5" fill="#2BB3F0"/>
+      <rect class="px px2" x="503.5" y="94.5" width="23.5" height="23.5" rx="2.5" fill="#7DD0F7"/>
+      <rect class="px px3" x="479" y="119" width="23.5" height="23.5" rx="2.5" fill="#1698DE"/>
+      <g fill="#7DD0F7">
+        <rect class="bit" style="--dx:70px;--dy:-60px;animation-delay:2.4s" x="520" y="92" width="9" height="9" rx="1.5"/>
+        <rect class="bit" style="--dx:96px;--dy:-18px;animation-delay:3.3s" x="530" y="120" width="7" height="7" rx="1.5"/>
+        <rect class="bit" style="--dx:40px;--dy:-92px;animation-delay:4.1s" x="500" y="80" width="8" height="8" rx="1.5"/>
+        <rect class="bit" style="--dx:88px;--dy:-70px;animation-delay:4.9s" x="526" y="100" width="6" height="6" rx="1"/>
+        <rect class="bit" style="--dx:60px;--dy:10px;animation-delay:5.6s" x="512" y="140" width="7" height="7" rx="1.5"/>
+      </g>
+      <text class="label l1" x="250" y="520" text-anchor="middle">PLASMA SCHOOL</text>
+      <text class="label l2" x="494" y="236" text-anchor="start">AI SCHOOL</text>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 · SUMMARY -->
+<section class="slide">
+  <div class="eyebrow"><span class="num">01</span><span class="tag">/ PROPOSAL SUMMARY</span></div>
+  <h2 class="stitle"><span class="t-ko">대상에 맞춰 세 가지 과정을 제안드립니다</span><span class="t-en">Three programs, matched to who will attend</span></h2>
+  <p class="ssub"><span class="t-ko">디바이스 제조사의 공정·설비 엔지니어에게는 <span class="en">Class 01 + Class 02</span>를 함께 권합니다. 엔지니어가 아닌 실무 부서에는 <span class="en">AI</span> 실무 과정을 더할 수 있습니다.</span><span class="t-en">For process and equipment engineers at a device maker we recommend Class 01 and Class 02 together. Non-engineering teams can add the practical AI program.</span></p>
+  <img class="hlogo" src="logo/benedu_insight_logo_EN_horizontal_color.svg" alt="">
+  <div class="sum-grid">
+    <div class="sum-card">
+      <div class="who">ENGINEERS · <span class="t-ko">공정 / 설비</span><span class="t-en">PROCESS / EQUIPMENT</span></div>
+      <div class="what"><span class="t-ko"><span class="en">Class 01</span> 플라즈마 공정 및 어플리케이션</span><span class="t-en">Class 01 · Plasma Process &amp; Applications</span></div>
+      <div class="time">7–8 HRS · 1 DAY</div>
+      <p><span class="t-ko">원자에서 플라즈마 방전, <span class="en">CCP/ICP</span>와 <span class="en">CVD · Dry Etch · PVD</span> 메커니즘까지 공정을 한 그림으로 이해합니다.</span><span class="t-en">From the atom to plasma discharge, CCP/ICP and the mechanisms of CVD, Dry Etch and PVD: the whole process as one picture.</span></p>
+      <ul><li><span class="t-ko">신입~중견 공정·설비 엔지니어</span><span class="t-en">Process and equipment engineers, new to mid-career</span></li><li><span class="t-ko">공정별 분반 운영 가능</span><span class="t-en">Can be split into groups by process</span></li></ul>
+    </div>
+    <div class="sum-card">
+      <div class="who">ENGINEERS · <span class="t-ko">설비 / RF</span><span class="t-en">EQUIPMENT / RF</span></div>
+      <div class="what"><span class="t-ko"><span class="en">Class 02</span> 플라즈마 형성을 위한 <span class="en">RF</span> 전력전송</span><span class="t-en">Class 02 · RF Power Delivery for Plasma</span></div>
+      <div class="time">7–8 HRS · 1 DAY</div>
+      <p><span class="t-ko">전송선로, <span class="en">VSWR</span>, <span class="en">Smith Chart</span>, <span class="en">Matching Network</span>, <span class="en">FDC</span> 파라미터까지 <span class="en">RF</span>가 <span class="en">Chamber</span>에 닿는 길을 따라갑니다.</span><span class="t-en">Transmission lines, VSWR, the Smith Chart, the Matching Network and FDC parameters: follow RF power all the way to the Chamber.</span></p>
+      <ul><li><span class="t-ko">설비 엔지니어, <span class="en">RF</span> 관련 업무 담당</span><span class="t-en">Equipment engineers and RF owners</span></li><li><span class="t-ko"><span class="en">PRISM</span> 정합 시뮬레이터 실습</span><span class="t-en">Hands-on with the PRISM matching simulator</span></li></ul>
+    </div>
+    <div class="sum-card">
+      <div class="who">STAFF · <span class="t-ko">영업 / 생산 / 품질 / 지원</span><span class="t-en">SALES / OPS / QUALITY / SUPPORT</span></div>
+      <div class="what"><span class="t-ko"><span class="en">benedu atelier</span> 제조 현장 <span class="en">AI</span> 실무</span><span class="t-en">benedu atelier · Practical AI for Manufacturing</span></div>
+      <div class="time">4–5 HRS · HALF DAY</div>
+      <p><span class="t-ko">실제 업무에서 <span class="en">AI</span>와 바이브코딩으로 만든 결과물 27건을 보며, 요청 → 확인 → 수정 순서를 익힙니다.</span><span class="t-en">27 real results built with AI and vibe coding at work, and the loop behind them: ask, check, fix.</span></p>
+      <ul><li><span class="t-ko">6개 부서 실무자, 사전 준비 없음</span><span class="t-en">Staff from six departments, no preparation needed</span></li><li><span class="t-ko">강사 시연 중심 진행</span><span class="t-en">Instructor demos</span></li></ul>
+    </div>
+  </div>
+  <div class="footer"><span class="a">BENEDU INSIGHT</span><span class="b">TRAINING PROPOSAL · 2026.12</span><span class="c">02 / 09</span></div>
+</section>
+
+<!-- 3 · INSTRUCTOR -->
+<section class="slide">
+  <div class="eyebrow"><span class="num">02</span><span class="tag">/ INSTRUCTOR</span></div>
+  <h2 class="stitle"><span class="t-ko">대표강사 변태준 <span class="en">(Ben)</span> — <span class="en">Fab</span>과 <span class="en">RF</span> 현장에서 온 강사</span><span class="t-en">Ben (변태준) — an instructor from the fab and the RF industry</span></h2>
+  <p class="ssub"><span class="t-ko"><span class="en">Dry Etch</span> 설비/공정과 <span class="en">RF Generator · Matcher</span> 개발을 모두 겪은 경험으로, 이론을 현장의 장비와 데이터에 연결해 가르칩니다.</span><span class="t-en">Having worked on Dry Etch equipment and process and on RF Generator and Matcher development, he ties theory to real tools and real data.</span></p>
+  <img class="hlogo" src="logo/benedu_insight_logo_EN_horizontal_color.svg" alt="">
+  <div class="prof">
+    <div>
+      <div class="tl"><span class="dot" style="background:var(--coral)"></span><div class="p">2026 — <span class="t-ko">현재</span><span class="t-en">PRESENT</span></div><div class="t"><span class="t-ko">베네듀 인사이트 대표강사</span><span class="t-en">Benedu Insight · Principal Consultant</span></div><div class="d"><span class="t-ko">반도체 플라즈마 공정 · <span class="en">RF</span> 전력전송 교육 · 컨설팅, 온라인 강의 포털 운영</span><span class="t-en">Training and consulting in semiconductor plasma process and RF power delivery; runs the online lecture portal</span></div></div>
+      <div class="tl"><span class="dot" style="background:var(--teal)"></span><div class="p">2010 — 2026</div><div class="t"><span class="en">ASE / ASENDIA</span></div><div class="d"><span class="t-ko"><span class="en">RF Generator / Matcher</span> 개발 · 어플리케이션 · 제조운영(생산기술, 생산관리) · 마케팅</span><span class="t-en">RF Generator / Matcher development, applications, manufacturing operations (production engineering, production control) and marketing</span></div></div>
+      <div class="tl"><span class="dot" style="background:var(--amber)"></span><div class="p">1998 — 2009</div><div class="t"><span class="t-ko">삼성전자</span><span class="t-en">Samsung Electronics</span></div><div class="d"><span class="t-ko"><span class="en">Memory FDC</span> 그룹 · <span class="en">Dry Etch</span> 설비/공정팀 · 무선네트워크사업부</span><span class="t-en">Memory FDC group · Dry Etch equipment/process team · Wireless network business</span></div></div>
+      <div class="tl"><span class="dot" style="background:var(--steel-soft)"></span><div class="p"><span class="t-ko">학력</span><span class="t-en">EDUCATION</span></div><div class="t"><span class="t-ko">광운대학교 전자공학과 학사</span><span class="t-en">B.S. Electronic Engineering, Kwangwoon University</span></div></div>
+    </div>
+    <div class="stk">
+      <div class="sbox"><div class="n">120+<small>sessions</small></div><div class="l"><span class="t-ko"><span class="en">2003</span>년부터 누적 강의<br>삼성전자 사내 전문가 과정, <span class="en">Foundry MTC RF Plasma</span> 중급과정</span><span class="t-en">Sessions delivered since 2003, including Samsung Electronics in-house expert courses and the Foundry MTC RF Plasma intermediate course</span></div></div>
+      <div class="sbox"><div class="n" style="font-size:18px"><span class="t-ko">주요 출강처</span><span class="t-en">Where he has taught</span></div><div class="l"><span class="t-ko">삼성전자, 삼성전자 반도체 협력사, 한국나노기술원 등 국가인력양성기관, 반도체 장비·부품·소재 기업</span><span class="t-en">Samsung Electronics, Samsung semiconductor suppliers, national workforce institutes such as the Korea Advanced Nano Fab Center, and semiconductor equipment, parts and materials companies</span></div></div>
+    </div>
+  </div>
+  <div class="footer"><span class="a">BENEDU INSIGHT</span><span class="b">TRAINING PROPOSAL · 2026.12</span><span class="c">03 / 09</span></div>
+</section>
+
+<!-- 4 · CLASS 01 -->
+<section class="slide">
+  <div class="rail">
+    <div class="ey"><span class="num">03</span><span class="tag">/ CURRICULUM</span></div>
+    <span class="badge">CLASS 01</span>
+    <h2><span class="t-ko">반도체 플라즈마 공정 및 어플리케이션</span><span class="t-en">Semiconductor Plasma Process &amp; Applications</span></h2>
+    <div class="hrs">7–8 HRS · <span class="t-ko">출강 1일</span><span class="t-en">1 ON-SITE DAY</span></div>
+    <p class="desc"><span class="t-ko">반도체 전공정 기초 지식부터 증착·식각 장비 어플리케이션까지. 수식보다 의미를, 직접 조작하는 시뮬레이터로 보여 줍니다.</span><span class="t-en">From front-end fundamentals to deposition and etch tool applications. Meaning before equations, shown with simulators you operate yourself.</span></p>
+    <div class="tags"><span>CCP</span><span>ICP</span><span>CVD</span><span>Dry Etch</span><span>PVD</span><span>Maxwell</span></div>
+    <p class="kf"><span class="t-ko">권장 대상 — 공정·설비 엔지니어<br>플라즈마를 쓰지 않는 공정 인력도 기초부터 따라올 수 있습니다</span><span class="t-en">For process and equipment engineers.<br>Staff from non-plasma processes can follow from the basics.</span></p>
+  </div>
+  <div class="mods">
+    <div class="mod"><span class="m">M1</span><div><div class="t"><span class="t-ko">원자론의 역사</span><span class="t-en">History of Atomic Theory</span></div><div class="d"><span class="t-ko"><span class="en">Bohr</span> 모델에서 양자역학까지, 인터랙티브 오비탈 시뮬레이터</span><span class="t-en">From the Bohr model to quantum mechanics, with an interactive orbital simulator</span></div></div></div>
+    <div class="mod"><span class="m">M2</span><div><div class="t"><span class="t-ko">기초 화학 및 결합 원리</span><span class="t-en">Basic Chemistry &amp; Bonding</span></div><div class="d"><span class="t-ko">옥텟 규칙, 공유·이온 결합, 라디칼 생성 원리</span><span class="t-en">The octet rule, covalent and ionic bonds, how radicals form</span></div></div></div>
+    <div class="mod"><span class="m">M3</span><div><div class="t"><span class="t-ko">플라즈마 상태 및 방전 물리</span><span class="t-en">Plasma State &amp; Discharge Physics</span></div><div class="d"><span class="t-ko">물질의 4번째 상태, <span class="en">Debye</span> 차폐, <span class="en">PhET</span> 플라즈마 시뮬레이터</span><span class="t-en">The fourth state of matter, Debye shielding, the PhET plasma simulator</span></div></div></div>
+    <div class="mod"><span class="m">M4</span><div><div class="t"><span class="t-ko">맥스웰 방정식 &amp; 전자기학</span><span class="t-en">Maxwell's Equations &amp; Electromagnetics</span></div><div class="d"><span class="t-ko">4대 방정식, 가우스 법칙, <span class="en">Chamber</span> 안 전계 분포 해석</span><span class="t-en">The four equations, Gauss's law, electric field distribution inside the Chamber</span></div></div></div>
+    <div class="mod"><span class="m">M5</span><div><div class="t"><span class="t-ko">반도체 플라즈마 공정 응용</span><span class="t-en">Plasma Process Applications</span></div><div class="d"><span class="t-ko"><span class="en">CCP/ICP, DC Bias, CVD · Dry Etch · PVD · RPS</span> 메커니즘</span><span class="t-en">CCP/ICP, DC Bias, and the mechanisms of CVD, Dry Etch, PVD and RPS</span></div></div></div>
+  </div>
+  <div class="split-foot"><span>BENEDU INSIGHT · TRAINING PROPOSAL</span><span>04 / 09</span></div>
+</section>
+
+<!-- 5 · CLASS 02 -->
+<section class="slide">
+  <div class="rail">
+    <div class="ey"><span class="num">03</span><span class="tag">/ CURRICULUM</span></div>
+    <span class="badge">CLASS 02</span>
+    <h2><span class="t-ko">플라즈마 형성을 위한 <span class="en">RF</span> 전력전송 이론</span><span class="t-en">RF Power Delivery Theory for Plasma Formation</span></h2>
+    <div class="hrs">7–8 HRS · <span class="t-ko">출강 1일</span><span class="t-en">1 ON-SITE DAY</span></div>
+    <p class="desc"><span class="t-ko"><span class="en">RF</span> 전력이 <span class="en">RF Generator</span>에서 <span class="en">Matcher</span>를 거쳐 <span class="en">Chamber</span>까지 어떻게 전달되는지 따라갑니다.</span><span class="t-en">Follow RF power from the RF Generator, through the Matcher, into the Chamber.</span></p>
+    <div class="tags"><span>VSWR</span><span>Smith Chart</span><span>VVC</span><span>FDC</span><span>PRISM</span></div>
+    <p class="kf"><span class="t-ko">수강생 평가가 가장 좋았던 부분 —<br><span class="en">Matcher</span> 회로 스토리텔링, 실물 <span class="en">Matcher</span> 설명</span><span class="t-en">Rated highest by past attendees:<br>the Matcher circuit story and a real Matcher walk-through</span></p>
+  </div>
+  <div class="mods">
+    <div class="mod"><span class="m">M1</span><div><div class="t"><span class="en">RF Transmission</span></div><div class="d"><span class="t-ko">전자기파 특성, 전송선로 이론, 파동 에너지 전달</span><span class="t-en">Electromagnetic waves, transmission line theory, how wave energy travels</span></div></div></div>
+    <div class="mod"><span class="m">M2</span><div><div class="t"><span class="en">Standing Wave</span></div><div class="d"><span class="t-ko"><span class="en">VSWR</span>, 반사 계수, 정재파 실시간 시뮬레이터</span><span class="t-en">VSWR, reflection coefficient, a live standing wave simulator</span></div></div></div>
+    <div class="mod"><span class="m">M3</span><div><div class="t"><span class="en">Impedance</span></div><div class="d"><span class="t-ko"><span class="en">RLC</span> 공진, 복소 임피던스, 위상각 벡터 다이어그램</span><span class="t-en">RLC resonance, complex impedance, phase angle vector diagrams</span></div></div></div>
+    <div class="mod"><span class="m">M4</span><div><div class="t"><span class="en">Smith Chart</span></div><div class="d"><span class="t-ko">임피던스 궤적, <span class="en">PRISM</span> 시뮬레이터, 매칭 애니메이션</span><span class="t-en">Impedance trajectories, the PRISM simulator, matching animations</span></div></div></div>
+    <div class="mod"><span class="m">M5</span><div><div class="t"><span class="en">Matching Network</span></div><div class="d"><span class="t-ko"><span class="en">L-type</span> 회로, 50Ω 최대전력전송, <span class="en">VVC</span> 동작 원리</span><span class="t-en">L-type circuits, 50 Ω maximum power transfer, how the VVC works</span></div></div></div>
+    <div class="mod"><span class="m">M6</span><div><div class="t"><span class="en">Power Delivery &amp; Monitoring</span></div><div class="d"><span class="t-ko"><span class="en">FDC</span> 파라미터 분석 (<span class="en">Vrms · Irms · Phase</span>)</span><span class="t-en">Reading FDC parameters (Vrms · Irms · Phase)</span></div></div></div>
+    <div class="mod"><span class="m">M7</span><div><div class="t"><span class="en">RF Source &amp; Its Application</span></div><div class="d"><span class="t-ko"><span class="en">DDS · Driver Amp · Power Amp · Splitter</span> 신호 체인</span><span class="t-en">The DDS · Driver Amp · Power Amp · Splitter signal chain</span></div></div></div>
+  </div>
+  <div class="split-foot"><span>BENEDU INSIGHT · TRAINING PROPOSAL</span><span>05 / 09</span></div>
+</section>
+
+<!-- 6 · ATELIER -->
+<section class="slide dark">
+  <div class="eyebrow"><span class="num">04</span><span class="tag">/ AI SCHOOL · BENEDU ATELIER</span></div>
+  <h2 class="stitle"><span class="t-ko">코딩이 아니라, 운전하는 법을 익힙니다</span><span class="t-en">Don't learn the engine. Learn to drive.</span></h2>
+  <p class="ssub"><span class="t-ko">제조 현장 실무자를 위한 <span class="en">AI</span> 실무 과정 — 모든 사례는 영업 · 구매 · 생산 · 품질 · 경영지원 부서에서 실제로 <span class="en">AI</span>와 함께 만든 결과물입니다.</span><span class="t-en">Practical AI for manufacturing staff. Every case was really built with AI in sales, purchasing, production, quality or business support.</span></p>
+  <img class="hlogo" src="logo/benedu_insight_logo_EN_horizontal_white.svg" alt="">
+  <div class="at-stats">
+    <div class="at-stat"><div class="n">4–5h</div><div class="l"><span class="t-ko">총 교육 시간 · 반일</span><span class="t-en">Total time · half day</span></div></div>
+    <div class="at-stat"><div class="n">7</div><div class="l"><span class="t-ko">강의 (4교시)</span><span class="t-en">Lectures in 4 periods</span></div></div>
+    <div class="at-stat"><div class="n">27</div><div class="l"><span class="t-ko">부서별 실무 사례</span><span class="t-en">Real cases by department</span></div></div>
+    <div class="at-stat"><div class="n">6</div><div class="l"><span class="t-ko">대상 부서</span><span class="t-en">Departments</span></div></div>
+  </div>
+  <div class="at-grid">
+    <div class="at-col"><div class="p"><span class="t-ko">1교시</span><span class="t-en">PERIOD 1</span></div><div class="t"><span class="t-ko"><span class="en">AI</span>로 무엇을 만들 수 있을까</span><span class="t-en">What can AI make?</span></div><ul><li><span class="t-ko"><span class="en">AI</span>가 만드는 다섯 가지 결과물</span><span class="t-en">Five kinds of things AI can make</span></li><li><span class="t-ko">요청 → 코드 → 확인 → 수정</span><span class="t-en">Ask → code → check → fix</span></li><li><span class="t-ko">설비 일상점검표를 <span class="en">SPC</span> 관리도까지 키우기</span><span class="t-en">Grow a daily equipment checklist into an SPC chart</span></li></ul></div>
+    <div class="at-col"><div class="p"><span class="t-ko">2교시</span><span class="t-en">PERIOD 2</span></div><div class="t"><span class="t-ko">한 회사처럼 보이게, 그리고 영업 사례</span><span class="t-en">Look like one company, then sales cases</span></div><ul><li><span class="t-ko">디자인 시스템 먼저 정하기</span><span class="t-en">Set the design system first</span></li><li><span class="t-ko">회사 홈페이지 만들기 8단계</span><span class="t-en">A company website in eight steps</span></li><li><span class="t-ko">영업·마케팅 사례 16건</span><span class="t-en">16 sales &amp; marketing cases</span></li></ul></div>
+    <div class="at-col"><div class="p"><span class="t-ko">3교시</span><span class="t-en">PERIOD 3</span></div><div class="t"><span class="t-ko">생산 · 개발 · 품질 사례</span><span class="t-en">Production, development &amp; quality cases</span></div><ul><li><span class="t-ko">사례 11건 — 생산능력 플래너, <span class="en">SOP</span> 웹</span><span class="t-en">11 cases: capacity planner, SOP on the web</span></li><li><span class="t-ko">검사성적서, <span class="en">SPC</span> 관리도</span><span class="t-en">Inspection reports, SPC charts</span></li><li><span class="t-ko"><span class="en">8D</span> 품질 보고서</span><span class="t-en">8D quality reports</span></li></ul></div>
+    <div class="at-col"><div class="p"><span class="t-ko">4교시</span><span class="t-en">PERIOD 4</span></div><div class="t"><span class="t-ko">일 말고, 나를 위한 무언가</span><span class="t-en">Not for work, just for you</span></div><ul><li><span class="t-ko">개인 · 취미 프로젝트 사례</span><span class="t-en">Personal and hobby projects</span></li><li><span class="t-ko">한 줄 목표 → <span class="en">HTML</span> 한 파일</span><span class="t-en">One-line goal → one HTML file</span></li><li><span class="t-ko">오늘 저녁, 나를 위한 첫 파일</span><span class="t-en">Tonight, your first file for yourself</span></li></ul></div>
+  </div>
+  <div class="footer"><span class="a">BENEDU INSIGHT</span><span class="b">benedu-insight.github.io/atelier-ai</span><span class="c">06 / 09</span></div>
+</section>
+
+<!-- 7 · OPTIONS -->
+<section class="slide">
+  <div class="eyebrow"><span class="num">05</span><span class="tag">/ PROGRAM OPTIONS</span></div>
+  <h2 class="stitle"><span class="t-ko">운영안 — 대상과 일정에 맞춰 고르실 수 있습니다</span><span class="t-en">Program options — choose by audience and schedule</span></h2>
+  <img class="hlogo" src="logo/benedu_insight_logo_EN_horizontal_color.svg" alt="">
+  <table class="opt">
+    <thead><tr><th style="width:190px"><span class="t-ko">구분</span><span class="t-en">Option</span></th><th style="width:250px"><span class="t-ko">대상</span><span class="t-en">Audience</span></th><th><span class="t-ko">구성</span><span class="t-en">Format</span></th><th style="width:200px"><span class="t-ko">시간</span><span class="t-en">Time</span></th></tr></thead>
+    <tbody>
+      <tr><td class="k"><span class="t-ko">안 </span><span class="t-en">Option </span><span class="en">A</span><span class="rec"><span class="t-ko">권장</span><span class="t-en">RECOMMENDED</span></span><small>PLASMA · 2 DAYS</small></td><td><span class="t-ko">공정 · 설비 엔지니어</span><span class="t-en">Process and equipment engineers</span></td><td><span class="t-ko">1일차 <span class="en">Class 01</span>, 2일차 <span class="en">Class 02</span>. 공정에서 <span class="en">RF</span>까지 한 흐름으로 이어집니다.</span><span class="t-en">Day 1 Class 01, Day 2 Class 02: one continuous path from process to RF.</span></td><td><span class="t-ko">1일 7–8시간 × 2일</span><span class="t-en">7–8 hours × 2 days</span></td></tr>
+      <tr><td class="k"><span class="t-ko">안 </span><span class="t-en">Option </span><span class="en">B</span><small><span class="t-ko">PLASMA · 공정별 분반</span><span class="t-en">PLASMA · BY PROCESS</span></small></td><td><span class="t-ko">공정 분야가 다양한 경우</span><span class="t-en">Mixed process backgrounds</span></td><td><span class="t-ko">플라즈마 활용도가 높은 <span class="en">CVD · Etch (· PVD)</span>와 <span class="en">Implant · Clean · Diffusion</span>으로 나누어, 그룹마다 모듈 비중과 질의응답을 맞춥니다.</span><span class="t-en">Split plasma-heavy CVD · Etch (· PVD) from Implant · Clean · Diffusion, and tune module weight and Q&amp;A to each group.</span></td><td><span class="t-ko">그룹별 1–2일</span><span class="t-en">1–2 days per group</span></td></tr>
+      <tr><td class="k"><span class="t-ko">안 </span><span class="t-en">Option </span><span class="en">C</span><small>AI · HALF DAY</small></td><td><span class="t-ko">영업 · 구매 · 생산관리 · 생산기술 · 품질 · 경영지원</span><span class="t-en">Sales, purchasing, production planning, production engineering, quality, business support</span></td><td><span class="t-ko"><span class="en">benedu atelier</span> 4교시 7개 강의. 강사 시연 중심이라 별도 실습 환경이 필요 없습니다.</span><span class="t-en">benedu atelier, 7 lectures in 4 periods. Instructor demos, so no lab setup is needed.</span></td><td><span class="t-ko">4–5시간</span><span class="t-en">4–5 hours</span></td></tr>
+      <tr><td class="k"><span class="t-ko">선수 학습</span><span class="t-en">Pre-study</span><small>ONLINE · OPTION</small></td><td><span class="t-ko">신입 · 비전공 · 전환 배치 인력</span><span class="t-en">New hires, non-majors, transferred staff</span></td><td><span class="t-ko">온라인 <span class="en">Basic Course</span> 11강(<span class="en">Plasma Process</span> 6강 + <span class="en">RF Energy Delivery</span> 5강)을 출강 전에 수강. 03·08강은 무료 공개, 나머지는 멤버십 코드.</span><span class="t-en">The online Basic Course, 11 lectures (Plasma Process 6 + RF Energy Delivery 5), before the on-site class. Lectures 03 and 08 are free; the rest open with a membership code.</span></td><td><span class="t-ko">자율 수강</span><span class="t-en">Self-paced</span></td></tr>
+    </tbody>
+  </table>
+  <p class="opt-note"><span class="t-ko">모든 안은 수강 인원의 수준과 업무에 맞춰 모듈을 재구성합니다. 교육 전 상세 커리큘럼(안)을 먼저 공유드리고, 교육 후에는 온라인 포털의 시뮬레이터(<span class="en">ARC</span> 계산기 46종, <span class="en">PRISM</span>)로 복습할 수 있습니다.</span><span class="t-en">Every option is rebuilt around the attendees' level and work. We share a detailed draft curriculum before the class, and attendees can review afterward with the portal's simulators (46 ARC calculators, PRISM).</span></p>
+  <div class="footer"><span class="a">BENEDU INSIGHT</span><span class="b">TRAINING PROPOSAL · 2026.12</span><span class="c">07 / 09</span></div>
+</section>
+
+<!-- 8 · PROCESS -->
+<section class="slide">
+  <div class="eyebrow"><span class="num">06</span><span class="tag">/ NEXT STEPS</span></div>
+  <h2 class="stitle"><span class="t-ko">진행 절차와 확인 사항</span><span class="t-en">Next steps</span></h2>
+  <img class="hlogo" src="logo/benedu_insight_logo_EN_horizontal_color.svg" alt="">
+  <div class="steps">
+    <div class="step"><div class="n">01</div><div class="t"><span class="t-ko">요구 확인</span><span class="t-en">Needs</span></div><div class="d"><span class="t-ko">대상 · 인원 · 공정 분야 · 희망 시기를 여쭙니다</span><span class="t-en">Audience, headcount, process areas and timing</span></div></div>
+    <div class="step"><div class="n">02</div><div class="t"><span class="t-ko">커리큘럼(안) 공유</span><span class="t-en">Draft curriculum</span></div><div class="d"><span class="t-ko">대상에 맞춘 모듈 구성과 시간 배분을 드립니다</span><span class="t-en">Modules and time split tailored to the group</span></div></div>
+    <div class="step"><div class="n">03</div><div class="t"><span class="t-ko">일정 · 견적 확정</span><span class="t-en">Schedule &amp; quote</span></div><div class="d"><span class="t-ko">교육 일자, 장소, 교육비를 확정합니다</span><span class="t-en">Dates, venue and fee are confirmed</span></div></div>
+    <div class="step"><div class="n">04</div><div class="t"><span class="t-ko">출강 교육</span><span class="t-en">On-site class</span></div><div class="d"><span class="t-ko">시뮬레이터와 실물 사례로 진행합니다</span><span class="t-en">Taught with simulators and real hardware examples</span></div></div>
+    <div class="step"><div class="n">05</div><div class="t"><span class="t-ko">피드백 반영</span><span class="t-en">Feedback</span></div><div class="d"><span class="t-ko">설문 결과를 다음 차수 구성에 반영합니다</span><span class="t-en">Survey results shape the next session</span></div></div>
+  </div>
+  <div class="ask">
+    <div class="box">
+      <h3><span class="t-ko">제안 구체화를 위해 알려 주시면 좋은 것</span><span class="t-en">To tailor the proposal, please share</span></h3>
+      <ul>
+        <li><span class="t-ko">수강 대상 부서와 공정 분야, 예상 인원</span><span class="t-en">Departments, process areas and expected headcount</span></li>
+        <li><span class="t-ko">희망 과정(안 <span class="en">A · B · C</span>)과 희망 시기</span><span class="t-en">Preferred option (A, B or C) and timing</span></li>
+        <li><span class="t-ko">교육 장소(사내 출강 여부)와 1일 가능 시간</span><span class="t-en">Venue (on-site or not) and hours available per day</span></li>
+        <li><span class="t-ko">특히 다뤄 주기를 원하는 주제 (예: <span class="en">Matcher</span> 점검 포인트, <span class="en">Arcing</span>)</span><span class="t-en">Topics to emphasize (e.g. Matcher check points, arcing)</span></li>
+      </ul>
+    </div>
+    <div class="box lav">
+      <h3><span class="t-ko">교육비</span><span class="t-en">Fee</span></h3>
+      <p><span class="t-ko">인원 · 일수 · 과정 구성이 정해지면 별도 견적으로 안내드립니다.</span><span class="t-en">We will send a separate quote once headcount, days and program are set.</span></p>
+    </div>
+  </div>
+  <div class="footer"><span class="a">BENEDU INSIGHT</span><span class="b">TRAINING PROPOSAL · 2026.12</span><span class="c">08 / 09</span></div>
+</section>
+
+<!-- 9 · CLOSING -->
+<section class="slide purple">
+  <div class="ring" style="width:560px;height:560px;left:-200px;top:-260px;border-color:rgba(255,255,255,.12)"></div>
+  <h2 class="cl-head"><span class="t-ko">나무가 아닌 숲을,<br>마음속에 한 폭의 그림처럼.</span><span class="t-en">The forest, not just the trees —<br>one picture in your mind.</span></h2>
+  <p class="cl-sub"><span class="t-ko">눈을 감았을 때 플라즈마 장비의 원리와 구성, 그 쓰임이 그림처럼 떠오르는 순간을 귀사 엔지니어분들과 함께 만들고 싶습니다.</span><span class="t-en">Close your eyes and see how a plasma tool works, what it is made of and what it is for. We would like to create that moment with your engineers.</span></p>
+  <div class="cl-card">
+    <div class="nm"><span class="t-ko">변태준 <span class="en">Ben</span></span><span class="t-en">Ben (변태준)</span></div>
+    <div class="rl">Principal Consultant · Benedu Insight</div>
+    <div class="ln"><b>MOB</b>+82 10-2376-3891<br><b>MAIL</b>benedu.insight@gmail.com<br><b>WEB</b>benedu-insight.github.io/schools</div>
+  </div>
+  <img class="cl-logo" src="logo/benedu_insight_logo_EN_horizontal_white.svg" alt="Benedu Insight">
+</section>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  function setLang(l){ root.className='lang-'+l; root.lang=l; document.querySelectorAll('.langbar button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang===l); }); try{ localStorage.setItem('benedu_kf_lang', l); }catch(e){} }
+  document.querySelectorAll('.langbar button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); });
+  setLang(root.classList.contains('lang-en') ? 'en' : 'ko');
+})();
+</script>
+</body>
+</html>
