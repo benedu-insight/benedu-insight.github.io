@@ -172,6 +172,7 @@
   .cl-card .ln{ font-family:var(--font-mono); font-size:12.5px; line-height:2.1; margin-top:16px; padding-top:14px; border-top:1px solid var(--hairline); }
   .cl-card .ln b{ color:var(--coral); font-weight:700; display:inline-block; width:52px; }
   .cl-logo{ position:absolute; left:var(--mx); bottom:56px; height:30px; }
+  @media screen{ .slide{ zoom:var(--fit,1); } }
 </style>
 <script>
   (function(){ var q=new URLSearchParams(location.search).get('lang'); var l=q||(function(){try{return localStorage.getItem('benedu_kf_lang')}catch(e){return null}})()||'ko'; document.documentElement.className='lang-'+l; document.documentElement.lang=l; })();
@@ -419,5 +420,6 @@
   setLang(root.classList.contains('lang-en') ? 'en' : 'ko');
 })();
 </script>
+<script>(function(){function fit(){var f=Math.min(1,(window.innerWidth-24)/1280);document.documentElement.style.setProperty('--fit',f);}fit();addEventListener('resize',fit);})();</script>
 </body>
 </html>

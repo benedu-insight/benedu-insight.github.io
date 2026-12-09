@@ -85,6 +85,7 @@
   .foot{ position:absolute; left:16mm; right:16mm; bottom:0; height:9mm; border-top:1px solid var(--hairline); display:flex; justify-content:space-between; align-items:center; }
   .foot .a{ font-family:var(--font-en); font-size:8.5pt; font-weight:700; letter-spacing:.1em; color:var(--steel); }
   .foot .b{ font-family:var(--font-mono); font-size:8.5pt; color:var(--steel); }
+  @media screen{ .page{ zoom:var(--fit,1); } }
 </style>
 </head>
 <body>
@@ -209,5 +210,6 @@
   <div class="foot"><span class="a">BENEDU INSIGHT</span><span class="b">PLASMA SCHOOL · AI SCHOOL</span><span class="b">2 / 2</span></div>
 </section>
 
+<script>(function(){function fit(){var f=Math.min(1,(window.innerWidth-24)/794);document.documentElement.style.setProperty('--fit',f);}fit();addEventListener('resize',fit);})();</script>
 </body>
 </html>
